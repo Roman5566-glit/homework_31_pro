@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+
+  django:
+    build: .
+    container_name: django_app
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      - postgres
+      - mysql
+
+    environment:
+      POSTGRES_DB: django_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+      MYSQL_DATABASE: extra_db
+      MYSQL_ROOT_PASSWORD: rootpassword
+
+  postgres:
+    image: postgres:16
+
+    container_name: postgres_db
+
+    restart: always
+
+    environment:
+      POSTGRES_DB: django_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  mysql:
+    image: mysql:8.0
+
+    container_name: mysql_db
+
+    restart: always
+
+    environment:
+      MYSQL_DATABASE: extra_db
+      MYSQL_ROOT_PASSWORD: rootpassword
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  postgres_data:
+  mysql_data:
